@@ -1,0 +1,17 @@
+{% block content %}
+	<h2>My Inventory</h2>
+	<a href="{% url 'polish_add' %}">Add Polish Item</a>
+	{% if items %}
+		<ul>
+			{% for item in items %}
+			<li>
+				{{ item.brand }} - {{ item.name }}
+				{% if item.color %}({{ item.color }}){% endif %}
+			</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+			<p>You do not have any polish items yet.</p>
+	{% endif %} 
+
+{% endblock %}

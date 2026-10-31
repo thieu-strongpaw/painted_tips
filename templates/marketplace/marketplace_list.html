@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h2>Marketplace</h2>
+
+	{% if items %}
+		<ul>
+			{% for item in items %}
+				<li>
+					<a href="{% url 'marketplace_detail' item.pk %}">
+					{{ item.brand }} - {{ item.name }}
+					</a>
+					{% if item.color %}({{ item.color }}){% endif %}
+					by {{ item.owner.username }}
+				</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+		<p>No items are currently6 listed for sale.</p>
+	{% endif %}
+
+{% endblock %}

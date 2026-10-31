@@ -1,0 +1,139 @@
+// Relation summary
+User
+ ├── Profile
+ ├── Polishes (Inventory)
+ │    ├── Images
+ │    ├── Drawer assignments
+ │    └── Listings (optional)
+ ├── Drawers
+ ├── Listings
+ ├── Orders (Buyer/Seller)
+ └── Reviews
+
+
+users
+- id (PK)
+- email (unique)
+- username (unique)
+- password_hash
+- created_at
+- updated_at
+- is_verified
+- status (active, suspended, deleted)
+
+user_profiles
+- user_id (PK, FK -> users.id)
+- display_name
+- bio
+- profile_image_url
+- location (city/state, not exact address)
+- joined_at
+
+
+brands
+- id (PK)
+- name
+- website_url
+- country
+
+polish_types
+- id (PK)
+- name
+
+polishes
+- id (PK)
+- user_id (FK -> users.id)
+- brand_id (FK -> brands.id)
+- polish_type_id (FK -> polish_types.id)
+- name (official shade name)
+- color_description
+- bottle_size_ml
+- finish_notes
+- description (public-facing)
+- personal_notes (private)
+- date_purchased
+- date_removed (nullable; indicates no longer owned)
+- condition (new, lightly_used, heavily_used)
+- original_price
+- rating (1–5)
+- created_at
+- updated_at
+
+polish_groups
+- id (PK)
+- user_id (FK -> users.id)
+- name
+- description
+- sort_order
+- created_at
+
+polish_group_polishes
+- drawer_id (FK -> drawers.id)
+- polish_id (FK -> polishes.id)
+- added_at
+
+polish_images
+- id (PK)
+- polish_id (FK -> polishes.id)
+- image_url
+- is_primary
+- uploaded_at
+
+
+// Marketplace
+listings
+- id (PK)
+- polish_id (FK -> polishes.id)
+- seller_id (FK -> users.id)
+- price
+- currency
+- description_override
+- status (active, sold, removed)
+- created_at
+- closed_at
+
+orders
+- id (PK)
+- buyer_id (FK -> users.id)
+- seller_id (FK -> users.id)
+- total_price
+- shipping_cost
+- status (pending, paid, shipped, completed, cancelled)
+- created_at
+
+order_items
+- order_id (FK -> orders.id)
+- listing_id (FK -> listings.id)
+- price_at_sale
+
+reviews
+- id (PK)
+- reviewer_id (FK -> users.id)
+- reviewee_id (FK -> users.id)
+- order_id (FK -> orders.id)
+- rating (1–5)
+- comment
+- created_at
+
+wishlists
+- id (PK)
+- user_id (FK -> users.id)
+
+wishlist_items
+- wishlist_id
+- brand_id
+- polish_name
+- notes
+
+
+tags
+- id
+- name
+
+polish_tags
+- polish_id
+- tag_id
+
+
+
+

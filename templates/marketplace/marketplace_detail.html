@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ item.brand }} - {{ item.name }}</h2>
+
+<p><strong>Color:</strong> {{ item.color }}</p>
+<p><strong>Condition:</strong> {{ item.condition }}</p>
+<p><strong>Notes:</strong> {{ item.notes }}</p>
+<p><strong>Seller:</strong> {{ item.owner.username }}</p>
+
+<a href="{% url 'marketplace_list' %}">Back to marketplace</a>
+{% endblock %}
